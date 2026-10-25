@@ -1,10 +1,27 @@
+import { Ionicons } from '@expo/vector-icons';
+import { useEffect, useState } from 'react';
 import { Pressable, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
 import { colors, layout } from '../constants/theme';
+import { TEMOIGNAGES } from '../data/temoignages';
 import Container from './Container';
 
 export default function APropos() {
   const { width } = useWindowDimensions();
   const isMobile = width < layout.mobileBreakpoint;
+
+  // Numéro du témoignage affiché
+  const [index, setIndex] = useState(0);
+  const total = TEMOIGNAGES.length;
+  const temoignage = TEMOIGNAGES[index];
+
+  const suivant = () => setIndex((i) => (i + 1) % total);
+  const precedent = () => setIndex((i) => (i - 1 + total) % total);
+
+  // Défilement automatique toutes les 6 secondes
+  useEffect(() => {
+    const timer = setInterval(suivant, 6000);
+    return () => clearInterval(timer); // on arrête le minuteur quand le composant disparaît
+  }, [index]);
 
   return (
     <View style={styles.section}>
@@ -31,21 +48,48 @@ export default function APropos() {
           </Text>
         </View>
 
-        {/* Carte témoignage */}
+        {/* Carte témoignages (carrousel) */}
         <View style={[styles.card, styles.testimonialCard]}>
-          <Text style={styles.eyebrow}>TÉMOIGNAGE · ÉTUDIANTE ADMISE EN FRANCE</Text>
+          <View style={styles.testimonialHead}>
+            <Text style={styles.eyebrow}>TÉMOIGNAGES</Text>
+            {temoignage.exemple && <Text style={styles.exempleBadge}>EXEMPLE</Text>}
+          </View>
 
-          <Text style={styles.testimonial}>
-            « Grâce à ProformAfrik, j'ai clarifié mon projet d'étude, renforcé mon argumentaire
-            et préparé mon entretien Campus France avec confiance. Aujourd'hui, mon projet est
-            validé. »
+          <Text style={styles.testimonial}>« {temoignage.texte} »</Text>
+          <Text style={styles.author}>
+            — {temoignage.nom}, {temoignage.pays}
           </Text>
 
-          <Text style={styles.author}>— Roxy, Côte d'Ivoire</Text>
+          {/* Navigation : flèches + points */}
+          <View style={styles.nav}>
+            <View style={styles.dots}>
+              {TEMOIGNAGES.map((_, i) => (
+                <Pressable
+                  key={i}
+                  onPress={() => setIndex(i)}
+                  accessibilityLabel={`Témoignage ${i + 1}`}
+                  style={[styles.dot, i === index && styles.dotActive]}
+                />
+              ))}
+            </View>
 
-          <Pressable style={styles.reviewsLink}>
-            <Text style={styles.reviewsText}>Voir tous les avis Google →</Text>
-          </Pressable>
+            <View style={styles.arrows}>
+              <Pressable
+                onPress={precedent}
+                accessibilityLabel="Témoignage précédent"
+                style={(state: any) => [styles.arrow, state.hovered && styles.arrowHover]}
+              >
+                <Ionicons name="chevron-back" size={20} color={colors.white} />
+              </Pressable>
+              <Pressable
+                onPress={suivant}
+                accessibilityLabel="Témoignage suivant"
+                style={(state: any) => [styles.arrow, state.hovered && styles.arrowHover]}
+              >
+                <Ionicons name="chevron-forward" size={20} color={colors.white} />
+              </Pressable>
+            </View>
+          </View>
         </View>
       </Container>
     </View>
@@ -73,16 +117,45 @@ const styles = StyleSheet.create({
   quote: { fontSize: 22, lineHeight: 30, fontWeight: '700', color: colors.ink },
   text: { fontSize: 16, lineHeight: 26, color: colors.muted },
 
-  testimonialCard: { backgroundColor: colors.primary },
+  testimonialCard: { backgroundColor: colors.primary, minHeight: 340 },
+  testimonialHead: { flexDirection: 'row', alignItems: 'center', gap: 10 },
   eyebrow: { fontSize: 13, fontWeight: '700', letterSpacing: 1.5, color: colors.sky },
-  testimonial: { fontSize: 21, lineHeight: 32, fontWeight: '600', color: colors.white },
-  author: { fontSize: 16, fontWeight: '700', color: colors.white },
-  reviewsLink: {
-    marginTop: 'auto',
-    alignSelf: 'flex-start',
-    borderBottomWidth: 2,
-    borderBottomColor: colors.skyMid,
-    paddingBottom: 2,
+  exempleBadge: {
+    backgroundColor: '#FDE68A', // jaune : bien visible, pour ne pas l'oublier
+    color: '#78350F',
+    fontSize: 11,
+    fontWeight: '800',
+    paddingVertical: 3,
+    paddingHorizontal: 8,
+    borderRadius: 6,
+    overflow: 'hidden',
   },
-  reviewsText: { color: colors.white, fontWeight: '700', fontSize: 16 },
+  testimonial: { fontSize: 20, lineHeight: 31, fontWeight: '600', color: colors.white },
+  author: { fontSize: 16, fontWeight: '700', color: colors.white },
+
+  nav: {
+    marginTop: 'auto',
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+  },
+  dots: { flexDirection: 'row', gap: 8 },
+  dot: {
+    width: 10,
+    height: 10,
+    borderRadius: 5,
+    backgroundColor: 'rgba(255,255,255,0.35)',
+  },
+  dotActive: { width: 26, backgroundColor: colors.white },
+  arrows: { flexDirection: 'row', gap: 10 },
+  arrow: {
+    width: 40,
+    height: 40,
+    borderRadius: 20,
+    borderWidth: 1.5,
+    borderColor: 'rgba(255,255,255,0.5)',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  arrowHover: { backgroundColor: 'rgba(255,255,255,0.15)', borderColor: colors.white },
 });
