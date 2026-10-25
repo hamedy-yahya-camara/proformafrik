@@ -1,5 +1,5 @@
 import { Ionicons } from '@expo/vector-icons';
-import { Pressable, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
+import { Platform, Pressable, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
 import { colors, layout } from '../constants/theme';
 import { useScroll } from '../context/ScrollContext';
 import Container from './Container';
@@ -26,6 +26,9 @@ const CARDS = [
   },
 ];
 
+const transition =
+  Platform.OS === 'web' ? ({ transitionDuration: '200ms', transitionProperty: 'all' } as any) : null;
+
 export default function Parcours() {
   const { width } = useWindowDimensions();
   const isMobile = width < layout.mobileBreakpoint;
@@ -44,7 +47,13 @@ export default function Parcours() {
             <Pressable
               key={card.title}
               onPress={() => scrollTo(card.target)}
-              style={[styles.card, card.filled ? styles.cardFilled : styles.cardOutline]}
+              style={(state: any) => [
+                styles.card,
+                card.filled ? styles.cardFilled : styles.cardOutline,
+                state.hovered && styles.cardHover,
+                state.hovered && !card.filled && { borderColor: colors.primary },
+                transition,
+              ]}
             >
               <View
                 style={[
@@ -84,6 +93,13 @@ const styles = StyleSheet.create({
   card: { flex: 1, padding: 32, borderRadius: 24, gap: 14 },
   cardOutline: { backgroundColor: colors.white, borderWidth: 1.5, borderColor: colors.sky },
   cardFilled: { backgroundColor: colors.primary },
+  cardHover: {
+    transform: [{ translateY: -4 }],
+    shadowColor: colors.ink,
+    shadowOpacity: 0.12,
+    shadowRadius: 24,
+    shadowOffset: { width: 0, height: 12 },
+  },
   icon: {
     width: 52,
     height: 52,

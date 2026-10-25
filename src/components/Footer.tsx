@@ -1,5 +1,5 @@
 import { Linking, Pressable, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
-import { contact } from '../constants/contact';
+import { contact, whatsappLink } from '../constants/contact';
 import { colors, layout } from '../constants/theme';
 import { SectionId, useScroll } from '../context/ScrollContext';
 import Button from './Button';
@@ -12,12 +12,26 @@ const NAV: { label: string; id: SectionId }[] = [
   { label: 'FAQ', id: 'faq' },
 ];
 
+// Lien du pied de page qui s'éclaircit et se souligne au survol
+function FooterLink({ label, onPress }: { label: string; onPress: () => void }) {
+  return (
+    <Pressable onPress={onPress} style={{ alignSelf: 'flex-start' }}>
+      {(state: any) => (
+        <Text style={[styles.link, state.hovered && styles.linkHover]}>{label}</Text>
+      )}
+    </Pressable>
+  );
+}
+
 export default function Footer() {
   const { width } = useWindowDimensions();
   const isMobile = width < layout.mobileBreakpoint;
   const { scrollTo } = useScroll();
 
-  const ouvrirWhatsApp = () => Linking.openURL(contact.whatsappUrl);
+  const ouvrirWhatsApp = () =>
+    Linking.openURL(
+      whatsappLink("Bonjour ProformAfrik, j'ai une question concernant vos services.")
+    );
   const ouvrirEmail = () => Linking.openURL(`mailto:${contact.email}`);
 
   return (
@@ -50,21 +64,15 @@ export default function Footer() {
           <View style={styles.col}>
             <Text style={styles.colTitle}>Navigation</Text>
             {NAV.map((item) => (
-              <Pressable key={item.id} onPress={() => scrollTo(item.id)}>
-                <Text style={styles.link}>{item.label}</Text>
-              </Pressable>
+              <FooterLink key={item.id} label={item.label} onPress={() => scrollTo(item.id)} />
             ))}
           </View>
 
           <View style={styles.col}>
             <Text style={styles.colTitle}>Contact</Text>
             <Text style={styles.text}>{contact.address}</Text>
-            <Pressable onPress={ouvrirWhatsApp}>
-              <Text style={styles.link}>{contact.phone} (WhatsApp)</Text>
-            </Pressable>
-            <Pressable onPress={ouvrirEmail}>
-              <Text style={styles.link}>{contact.email}</Text>
-            </Pressable>
+            <FooterLink label={`${contact.phone} (WhatsApp)`} onPress={ouvrirWhatsApp} />
+            <FooterLink label={contact.email} onPress={ouvrirEmail} />
           </View>
         </View>
 
@@ -100,6 +108,7 @@ const styles = StyleSheet.create({
   colTitle: { fontSize: 16, fontWeight: '700', color: colors.white, marginBottom: 4 },
   text: { fontSize: 15, lineHeight: 24, color: '#C7DCEC' },
   link: { fontSize: 15, lineHeight: 24, color: '#C7DCEC' },
+  linkHover: { color: colors.white, textDecorationLine: 'underline' },
   bottom: {
     borderTopWidth: 1,
     borderTopColor: 'rgba(255,255,255,0.12)',
