@@ -1,0 +1,110 @@
+import { Linking, Pressable, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
+import { contact } from '../constants/contact';
+import { colors, layout } from '../constants/theme';
+import { SectionId, useScroll } from '../context/ScrollContext';
+import Button from './Button';
+import Container from './Container';
+
+const NAV: { label: string; id: SectionId }[] = [
+  { label: 'Formations', id: 'formations' },
+  { label: 'Études en France', id: 'france' },
+  { label: 'À propos', id: 'apropos' },
+  { label: 'FAQ', id: 'faq' },
+];
+
+export default function Footer() {
+  const { width } = useWindowDimensions();
+  const isMobile = width < layout.mobileBreakpoint;
+  const { scrollTo } = useScroll();
+
+  const ouvrirWhatsApp = () => Linking.openURL(contact.whatsappUrl);
+  const ouvrirEmail = () => Linking.openURL(`mailto:${contact.email}`);
+
+  return (
+    <View style={styles.footer}>
+      <Container>
+        {/* Bandeau WhatsApp */}
+        <View style={styles.banner}>
+          <View style={{ flexShrink: 1 }}>
+            <Text style={styles.bannerTitle}>Vous avez des questions ?</Text>
+            <Text style={styles.bannerText}>
+              Un conseiller vous répond sous 48 h, du lundi au vendredi (10h – 19h, heure de Paris).
+            </Text>
+          </View>
+          <Button label="Écrire sur WhatsApp" onPress={ouvrirWhatsApp} />
+        </View>
+
+        {/* 3 colonnes */}
+        <View style={[styles.columns, { flexDirection: isMobile ? 'column' : 'row' }]}>
+          <View style={styles.col}>
+            <Text style={styles.logo}>
+              Proform<Text style={{ color: colors.skyMid }}>Afrik</Text>
+            </Text>
+            <Text style={styles.text}>
+              Une structure stratégique basée en France, dédiée à la réussite académique et
+              professionnelle des talents africains et de la diaspora.
+            </Text>
+            <Text style={styles.text}>Basée en France, présente en Afrique, Europe et Canada.</Text>
+          </View>
+
+          <View style={styles.col}>
+            <Text style={styles.colTitle}>Navigation</Text>
+            {NAV.map((item) => (
+              <Pressable key={item.id} onPress={() => scrollTo(item.id)}>
+                <Text style={styles.link}>{item.label}</Text>
+              </Pressable>
+            ))}
+          </View>
+
+          <View style={styles.col}>
+            <Text style={styles.colTitle}>Contact</Text>
+            <Text style={styles.text}>{contact.address}</Text>
+            <Pressable onPress={ouvrirWhatsApp}>
+              <Text style={styles.link}>{contact.phone} (WhatsApp)</Text>
+            </Pressable>
+            <Pressable onPress={ouvrirEmail}>
+              <Text style={styles.link}>{contact.email}</Text>
+            </Pressable>
+          </View>
+        </View>
+
+        {/* Copyright */}
+        <View style={styles.bottom}>
+          <Text style={styles.copyright}>
+            © {new Date().getFullYear()} ProformAfrik – Tous droits réservés
+          </Text>
+        </View>
+      </Container>
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  footer: { backgroundColor: colors.ink, paddingTop: 64, paddingBottom: 32 },
+  banner: {
+    backgroundColor: colors.sky,
+    borderRadius: 24,
+    padding: 32,
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    gap: 20,
+    marginBottom: 48,
+  },
+  bannerTitle: { fontSize: 26, fontWeight: '800', color: colors.ink },
+  bannerText: { fontSize: 16, color: colors.muted, marginTop: 4 },
+  columns: { gap: 32 },
+  col: { flex: 1, gap: 10 },
+  logo: { fontSize: 22, fontWeight: '800', color: colors.white },
+  colTitle: { fontSize: 16, fontWeight: '700', color: colors.white, marginBottom: 4 },
+  text: { fontSize: 15, lineHeight: 24, color: '#C7DCEC' },
+  link: { fontSize: 15, lineHeight: 24, color: '#C7DCEC' },
+  bottom: {
+    borderTopWidth: 1,
+    borderTopColor: 'rgba(255,255,255,0.12)',
+    marginTop: 40,
+    paddingTop: 20,
+  },
+  copyright: { fontSize: 13, color: '#9FB8CC' },
+});
