@@ -1,53 +1,61 @@
 import { useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { colors } from '../constants/theme';
+import { CATEGORIES, FAQ, FaqCategorie } from '../data/faq';
 import Container from './Container';
 import SectionTitle from './SectionTitle';
 
-const QUESTIONS = [
-  {
-    question: 'Comment suivre les formations ?',
-    reponse: "Nos cours sont 100 % en ligne, accessibles depuis l'Afrique et la diaspora.",
-  },
-  {
-    question: 'Recevrai-je un certificat ?',
-    reponse: 'Oui, chaque formation validée donne droit à un certificat ProformAfrik reconnu.',
-  },
-  {
-    question: 'Proposez-vous un accompagnement personnalisé ?',
-    reponse: 'Oui, avec Diaspora Impact et nos coachings dédiés.',
-  },
-  {
-    question: 'Quels moyens de paiement acceptez-vous ?',
-    reponse: 'Mobile Money, cartes bancaires locales et internationales.',
-  },
-];
-
 export default function Faq() {
-  // Numéro de la question ouverte (0 = la première). null = toutes fermées.
+  // Catégorie affichée
+  const [categorie, setCategorie] = useState<FaqCategorie>('formations');
+  // Numéro de la question ouverte (null = toutes fermées)
   const [ouverte, setOuverte] = useState<number | null>(0);
+
+  // On ne garde que les questions de la catégorie choisie
+  const questions = FAQ.filter((item) => item.categorie === categorie);
+
+  const changerCategorie = (id: FaqCategorie) => {
+    setCategorie(id);
+    setOuverte(0); // on ouvre la 1re question de la nouvelle catégorie
+  };
 
   return (
     <View style={styles.section}>
       <Container style={{ maxWidth: 820 }}>
-        <SectionTitle title="Questions fréquentes" center />
+        <SectionTitle eyebrow="FAQ" title="Questions fréquentes" center />
 
-        <View style={styles.list}>
-          {QUESTIONS.map((item, index) => {
-            const estOuverte = ouverte === index;
-
+        {/* Onglets des catégories */}
+        <View style={styles.tabs}>
+          {CATEGORIES.map((cat) => {
+            const active = cat.id === categorie;
             return (
-              <View key={item.question} style={styles.item}>
+              <Pressable
+                key={cat.id}
+                onPress={() => changerCategorie(cat.id)}
+                style={[styles.tab, active && styles.tabActive]}
+              >
+                <Text style={[styles.tabText, active && styles.tabTextActive]}>
+                  {cat.label}
+                </Text>
+              </Pressable>
+            );
+          })}
+        </View>
+
+        {/* Questions de la catégorie */}
+        <View style={styles.list}>
+          {questions.map((item, index) => {
+            const estOuverte = ouverte === index;
+            return (
+              <View key={item.question} style={[styles.item, estOuverte && styles.itemOpen]}>
                 <Pressable
                   style={styles.questionRow}
-                  // Si elle est déjà ouverte, on la ferme. Sinon on l'ouvre.
                   onPress={() => setOuverte(estOuverte ? null : index)}
                 >
                   <Text style={styles.question}>{item.question}</Text>
                   <Text style={styles.icon}>{estOuverte ? '−' : '+'}</Text>
                 </Pressable>
 
-                {/* La réponse ne s'affiche que si la question est ouverte */}
                 {estOuverte && <Text style={styles.reponse}>{item.reponse}</Text>}
               </View>
             );
@@ -60,6 +68,24 @@ export default function Faq() {
 
 const styles = StyleSheet.create({
   section: { backgroundColor: colors.white, paddingVertical: 80 },
+  tabs: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    justifyContent: 'center',
+    gap: 10,
+    marginBottom: 28,
+  },
+  tab: {
+    paddingVertical: 10,
+    paddingHorizontal: 18,
+    borderRadius: 999,
+    borderWidth: 1.5,
+    borderColor: colors.sky,
+    backgroundColor: colors.white,
+  },
+  tabActive: { backgroundColor: colors.primary, borderColor: colors.primary },
+  tabText: { fontSize: 15, fontWeight: '600', color: colors.ink },
+  tabTextActive: { color: colors.white },
   list: { gap: 12 },
   item: {
     borderWidth: 1.5,
@@ -68,6 +94,7 @@ const styles = StyleSheet.create({
     paddingVertical: 20,
     paddingHorizontal: 22,
   },
+  itemOpen: { backgroundColor: colors.skyLight, borderColor: colors.skyMid },
   questionRow: {
     flexDirection: 'row',
     justifyContent: 'space-between',
