@@ -2,6 +2,7 @@ import { Slot } from 'expo-router';
 import { useEffect } from 'react';
 import { View } from 'react-native';
 import Header from '../components/Header';
+import WhatsAppButton from '../components/WhatsAppButton';
 import { ScrollProvider } from '../context/ScrollContext';
 
 export default function RootLayout() {
@@ -17,6 +18,7 @@ export default function RootLayout() {
       <View style={{ flex: 1 }}>
         <Header />
         <Slot />
+        <WhatsAppButton />
       </View>
     </ScrollProvider>
   );
