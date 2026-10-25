@@ -1,6 +1,6 @@
-import { StyleSheet, Text, useWindowDimensions, View } from 'react-native';
+import { Linking, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
+import { whatsappLink } from '../constants/contact';
 import { colors, layout } from '../constants/theme';
-import { useScroll } from '../context/ScrollContext';
 import Button from './Button';
 import Container from './Container';
 import SectionTitle from './SectionTitle';
@@ -16,7 +16,13 @@ const ETAPES = [
 export default function AccompagnementFrance() {
   const { width } = useWindowDimensions();
   const isMobile = width < layout.mobileBreakpoint;
-  const { scrollTo } = useScroll();
+
+  const demarrer = () =>
+    Linking.openURL(
+      whatsappLink(
+        "Bonjour ProformAfrik, je souhaite être accompagné(e) pour mon projet d'études en France (orientation, Campus France, visa). Pouvez-vous me dire comment démarrer ?"
+      )
+    );
 
   return (
     <View style={styles.section}>
@@ -32,7 +38,7 @@ export default function AccompagnementFrance() {
             réussir votre arrivée en France.
           </Text>
           <View style={{ alignSelf: 'flex-start', marginTop: 24 }}>
-            <Button label="Structurer mon projet" onPress={() => scrollTo('contact')} />
+            <Button label="Structurer mon projet" onPress={demarrer} />
           </View>
         </View>
 

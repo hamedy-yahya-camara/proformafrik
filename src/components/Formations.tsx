@@ -1,6 +1,6 @@
-import { Pressable, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
+import { Linking, Pressable, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
+import { whatsappLink } from '../constants/contact';
 import { colors, layout } from '../constants/theme';
-import { useScroll } from '../context/ScrollContext';
 import Button from './Button';
 import Container from './Container';
 import SectionTitle from './SectionTitle';
@@ -29,7 +29,14 @@ const FORMATIONS = [
 export default function Formations() {
   const { width } = useWindowDimensions();
   const isMobile = width < layout.mobileBreakpoint;
-  const { scrollTo } = useScroll();
+
+  // Ouvre WhatsApp avec le nom de la formation dans le message
+  const sInscrire = (titre: string) =>
+    Linking.openURL(
+      whatsappLink(
+        `Bonjour ProformAfrik, je souhaite m'inscrire à la formation « ${titre} ». Pouvez-vous m'envoyer plus d'informations ?`
+      )
+    );
 
   return (
     <View style={styles.section}>
@@ -62,7 +69,7 @@ export default function Formations() {
               </View>
 
               <View style={styles.bottom}>
-                <Button label="S'inscrire" onPress={() => scrollTo('contact')} />
+                <Button label="S'inscrire" onPress={() => sInscrire(f.title)} />
               </View>
             </View>
           ))}
