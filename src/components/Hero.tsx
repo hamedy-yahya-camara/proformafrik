@@ -1,4 +1,4 @@
-import { StyleSheet, Text, useWindowDimensions, View } from 'react-native';
+import { Image, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
 import { colors, layout } from '../constants/theme';
 import { useScroll } from '../context/ScrollContext';
 import Button from './Button';
@@ -50,10 +50,15 @@ export default function Hero() {
           </View>
         </View>
 
-        {/* Colonne image (zone provisoire) */}
-        <View style={[styles.imageCol, { height: isMobile ? 240 : 440 }]}>
-          <View style={styles.imagePlaceholder}>
-            <Text style={styles.placeholderText}>[Photo : étudiante avec ordinateur]</Text>
+        {/* Colonne image */}
+        <View style={[styles.imageCol, { height: isMobile ? 300 : 460 }]}>
+          <View style={styles.imageWrap}>
+            <Image
+              source={require('../../assets/images/proformafrik/hero.webp')}
+              style={styles.image}
+              resizeMode="cover"
+              accessibilityLabel="Suruya MIKALA, fondatrice de ProformAfrik, accompagne une étudiante"
+            />
           </View>
 
           {!isMobile && (
@@ -103,15 +108,13 @@ const styles = StyleSheet.create({
   statValue: { fontSize: 28, fontWeight: '800', color: colors.ink },
   statLabel: { fontSize: 14, color: colors.muted },
   imageCol: { flex: 1, width: '100%', position: 'relative' },
-  imagePlaceholder: {
+  imageWrap: {
     flex: 1,
-    backgroundColor: colors.skyMid,
     borderRadius: 32,
-    alignItems: 'center',
-    justifyContent: 'center',
-    padding: 24,
+    overflow: 'hidden',
+    backgroundColor: colors.skyMid,
   },
-  placeholderText: { color: colors.primaryDark, fontWeight: '600', textAlign: 'center' },
+  image: { width: '100%', height: '100%' },
   floatCard: {
     position: 'absolute',
     backgroundColor: colors.white,
