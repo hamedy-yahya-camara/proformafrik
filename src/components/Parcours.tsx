@@ -1,3 +1,4 @@
+import { Ionicons } from '@expo/vector-icons';
 import { Pressable, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
 import { colors, layout } from '../constants/theme';
 import { useScroll } from '../context/ScrollContext';
@@ -6,6 +7,7 @@ import SectionTitle from './SectionTitle';
 
 const CARDS = [
   {
+    icon: 'laptop-outline' as const,
     tag: 'FORMATIONS 100 % EN LIGNE',
     title: 'Je veux me former en ligne',
     text: 'Développez des compétences concrètes et rentables : digital, entrepreneuriat, esthétique, communication…',
@@ -14,6 +16,7 @@ const CARDS = [
     target: 'formations' as const,
   },
   {
+    icon: 'earth-outline' as const,
     tag: 'ACCOMPAGNEMENT FRANCE',
     title: 'Je veux étudier en France',
     text: 'Orientation, dossier Campus France, préparation entretien, visa, installation et intégration.',
@@ -48,7 +51,13 @@ export default function Parcours() {
                   styles.icon,
                   { backgroundColor: card.filled ? 'rgba(255,255,255,0.18)' : colors.sky },
                 ]}
-              />
+              >
+                <Ionicons
+                  name={card.icon}
+                  size={26}
+                  color={card.filled ? colors.white : colors.primary}
+                />
+              </View>
               <Text style={[styles.tag, { color: card.filled ? colors.sky : colors.primaryDark }]}>
                 {card.tag}
               </Text>
@@ -75,7 +84,13 @@ const styles = StyleSheet.create({
   card: { flex: 1, padding: 32, borderRadius: 24, gap: 14 },
   cardOutline: { backgroundColor: colors.white, borderWidth: 1.5, borderColor: colors.sky },
   cardFilled: { backgroundColor: colors.primary },
-  icon: { width: 52, height: 52, borderRadius: 14 },
+  icon: {
+    width: 52,
+    height: 52,
+    borderRadius: 14,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
   tag: { fontSize: 13, fontWeight: '700' },
   title: { fontSize: 26, fontWeight: '800' },
   text: { fontSize: 16, lineHeight: 25 },
