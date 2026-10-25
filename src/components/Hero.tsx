@@ -57,22 +57,9 @@ export default function Hero() {
               source={require('../../assets/images/proformafrik/hero.webp')}
               style={styles.image}
               resizeMode="cover"
-              accessibilityLabel="Suruya MIKALA, fondatrice de ProformAfrik, accompagne une étudiante"
+              accessibilityLabel="Suruya MIKALA, fondatrice de ProformAfrik, lors d'une séance d'accompagnement"
             />
           </View>
-
-          {!isMobile && (
-            <>
-              <View style={[styles.floatCard, { right: -14, top: 36 }]}>
-                <Text style={styles.floatSmall}>Certificat</Text>
-                <Text style={styles.floatBold}>ProformAfrik reconnu</Text>
-              </View>
-              <View style={[styles.floatCard, { left: -20, bottom: 36 }]}>
-                <Text style={styles.floatBold}>✓ Dossier Campus France validé</Text>
-                <Text style={styles.floatSmall}>Roxy, Côte d'Ivoire</Text>
-              </View>
-            </>
-          )}
         </View>
       </Container>
     </View>
@@ -107,7 +94,7 @@ const styles = StyleSheet.create({
   stats: { flexDirection: 'row', gap: 28, flexWrap: 'wrap', marginTop: 8 },
   statValue: { fontSize: 28, fontWeight: '800', color: colors.ink },
   statLabel: { fontSize: 14, color: colors.muted },
-  imageCol: { flex: 1, width: '100%', position: 'relative' },
+  imageCol: { flex: 1, width: '100%' },
   imageWrap: {
     flex: 1,
     borderRadius: 32,
@@ -115,17 +102,4 @@ const styles = StyleSheet.create({
     backgroundColor: colors.skyMid,
   },
   image: { width: '100%', height: '100%' },
-  floatCard: {
-    position: 'absolute',
-    backgroundColor: colors.white,
-    borderRadius: 18,
-    paddingVertical: 14,
-    paddingHorizontal: 18,
-    shadowColor: colors.ink,
-    shadowOpacity: 0.12,
-    shadowRadius: 24,
-    shadowOffset: { width: 0, height: 10 },
-  },
-  floatSmall: { fontSize: 13, color: colors.muted },
-  floatBold: { fontSize: 15, fontWeight: '700', color: colors.ink },
 });
