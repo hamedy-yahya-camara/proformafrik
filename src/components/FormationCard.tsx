@@ -8,6 +8,8 @@ import Button from './Button';
 type Props = { formation: Formation; style?: StyleProp<ViewStyle> };
 
 export default function FormationCard({ formation, style }: Props) {
+  const { visuel } = formation;
+
   const sInscrire = () =>
     Linking.openURL(
       whatsappLink(
@@ -15,10 +17,17 @@ export default function FormationCard({ formation, style }: Props) {
       )
     );
 
+  const infosConnues = Boolean(formation.duree || formation.prix);
+
   return (
     <View style={[styles.card, style]}>
-      <View style={styles.image}>
-        <Text style={styles.imageText}>{formation.image}</Text>
+      {/* Visuel provisoire : grande icône sur fond coloré */}
+      <View style={[styles.visuel, { backgroundColor: visuel.fond }]}>
+        <View style={[styles.rond, styles.rondGrand, { backgroundColor: visuel.couleur }]} />
+        <View style={[styles.rond, styles.rondPetit, { backgroundColor: visuel.couleur }]} />
+        <View style={styles.iconBox}>
+          <Ionicons name={visuel.icon as any} size={38} color={visuel.couleur} />
+        </View>
       </View>
 
       <Text style={styles.categorie}>{NOM_CATEGORIE[formation.categorie]}</Text>
@@ -33,16 +42,29 @@ export default function FormationCard({ formation, style }: Props) {
         ))}
       </View>
 
-      {/* Durée et prix */}
+      {/* Durée et prix : affichés seulement s'ils sont connus */}
       <View style={styles.infos}>
-        <View style={styles.info}>
-          <Ionicons name="time-outline" size={16} color={colors.muted} />
-          <Text style={styles.infoText}>{formation.duree}</Text>
-        </View>
-        <View style={styles.info}>
-          <Ionicons name="pricetag-outline" size={16} color={colors.muted} />
-          <Text style={styles.infoText}>{formation.prix}</Text>
-        </View>
+        {infosConnues ? (
+          <>
+            {formation.duree ? (
+              <View style={styles.info}>
+                <Ionicons name="time-outline" size={16} color={colors.muted} />
+                <Text style={styles.infoText}>{formation.duree}</Text>
+              </View>
+            ) : null}
+            {formation.prix ? (
+              <View style={styles.info}>
+                <Ionicons name="pricetag-outline" size={16} color={colors.muted} />
+                <Text style={styles.infoText}>{formation.prix}</Text>
+              </View>
+            ) : null}
+          </>
+        ) : (
+          <View style={styles.info}>
+            <Ionicons name="chatbubble-ellipses-outline" size={16} color={colors.muted} />
+            <Text style={styles.infoText}>Durée et tarif sur demande</Text>
+          </View>
+        )}
       </View>
 
       <View style={styles.bottom}>
@@ -59,15 +81,29 @@ const styles = StyleSheet.create({
     padding: 28,
     gap: 12,
   },
-  image: {
+  visuel: {
     height: 150,
     borderRadius: 16,
-    backgroundColor: colors.sky,
     alignItems: 'center',
     justifyContent: 'center',
     marginBottom: 4,
+    overflow: 'hidden',
   },
-  imageText: { color: colors.primaryDark, fontWeight: '600', fontSize: 14 },
+  rond: { position: 'absolute', borderRadius: 999, opacity: 0.12 },
+  rondGrand: { width: 180, height: 180, right: -50, top: -70 },
+  rondPetit: { width: 90, height: 90, left: -25, bottom: -35 },
+  iconBox: {
+    width: 76,
+    height: 76,
+    borderRadius: 22,
+    backgroundColor: colors.white,
+    alignItems: 'center',
+    justifyContent: 'center',
+    shadowColor: colors.ink,
+    shadowOpacity: 0.08,
+    shadowRadius: 16,
+    shadowOffset: { width: 0, height: 6 },
+  },
   categorie: {
     fontSize: 12,
     fontWeight: '700',

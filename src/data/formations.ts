@@ -7,9 +7,10 @@ export type Formation = {
   title: string;
   text: string;
   tags: string[];
-  duree: string;
-  prix: string;
-  image: string; // texte provisoire en attendant les vraies images
+  duree?: string; // ex. '6 semaines' – vide = « sur demande »
+  prix?: string; // ex. '150 €' – vide = « sur demande »
+  // Visuel provisoire (icône) en attendant les vraies photos
+  visuel: { icon: string; fond: string; couleur: string };
   featured?: boolean; // true = affichée sur la page d'accueil
 };
 
@@ -38,9 +39,7 @@ export const FORMATIONS: Formation[] = [
     title: "Projet d'études & professionnel",
     text: 'Préparez un dossier Campus France solide, cohérent et stratégique.',
     tags: ['Choix de formation', 'Argumentaire', 'Entretien'],
-    duree: '[À COMPLÉTER]',
-    prix: '[À COMPLÉTER]',
-    image: "[Visuel projet d'études]",
+    visuel: { icon: 'school-outline', fond: '#E0F2FE', couleur: '#0369A1' },
     featured: true,
   },
   {
@@ -49,40 +48,32 @@ export const FORMATIONS: Formation[] = [
     title: 'Communication digitale & Réseau',
     text: 'Apprenez à gérer du contenu et à animer une communauté rentable.',
     tags: ['Instagram / Facebook pro', 'Communauté', 'Performances'],
-    duree: '[À COMPLÉTER]',
-    prix: '[À COMPLÉTER]',
-    image: '[Visuel réseaux sociaux]',
+    visuel: { icon: 'megaphone-outline', fond: '#EDE9FE', couleur: '#6D28D9' },
     featured: true,
   },
   {
     id: 'entrepreneuriat',
     categorie: 'entrepreneuriat',
     title: 'Entrepreneuriat',
-    text: '[À COMPLÉTER : description et programme de la formation]',
-    tags: ['À votre rythme', 'Certificat'],
-    duree: '[À COMPLÉTER]',
-    prix: '[À COMPLÉTER]',
-    image: '[Visuel entrepreneuriat]',
+    text: "Structurez votre idée, construisez votre offre et lancez votre activité avec méthode.",
+    tags: ['100 % en ligne', 'Certificat'],
+    visuel: { icon: 'rocket-outline', fond: '#FEF3C7', couleur: '#B45309' },
     featured: true,
   },
   {
     id: 'esthetique',
     categorie: 'esthetique',
     title: 'Esthétique',
-    text: '[À COMPLÉTER : description et programme de la formation]',
-    tags: ['Certificat'],
-    duree: '[À COMPLÉTER]',
-    prix: '[À COMPLÉTER]',
-    image: '[Visuel esthétique]',
+    text: "Développez des compétences pratiques pour exercer et valoriser votre savoir-faire dans les métiers de l'esthétique.",
+    tags: ['100 % en ligne', 'Certificat'],
+    visuel: { icon: 'sparkles-outline', fond: '#FCE7F3', couleur: '#BE185D' },
   },
   {
     id: 'insertion-pro',
     categorie: 'insertion',
     title: 'Insertion professionnelle',
-    text: '[À COMPLÉTER : description et programme de la formation]',
-    tags: ['Certificat'],
-    duree: '[À COMPLÉTER]',
-    prix: '[À COMPLÉTER]',
-    image: '[Visuel insertion professionnelle]',
+    text: "CV, lettre de motivation, entretien, réseau : préparez votre entrée sur le marché du travail.",
+    tags: ['100 % en ligne', 'Certificat'],
+    visuel: { icon: 'briefcase-outline', fond: '#D1FAE5', couleur: '#047857' },
   },
 ];
