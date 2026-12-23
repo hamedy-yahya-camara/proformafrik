@@ -1,7 +1,7 @@
 import { Ionicons } from '@expo/vector-icons';
 import { useEffect, useState } from 'react';
 import { Pressable, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
-import { colors, layout } from '../constants/theme';
+import { colors, layout, stackItem } from '../constants/theme';
 import { TEMOIGNAGES } from '../data/temoignages';
 import Container from './Container';
 
@@ -27,7 +27,7 @@ export default function APropos() {
     <View style={styles.section}>
       <Container style={[styles.row, { flexDirection: isMobile ? 'column' : 'row' }]}>
         {/* Carte fondatrice */}
-        <View style={[styles.card, styles.founderCard]}>
+        <View style={[styles.card, styles.founderCard, isMobile && stackItem]}>
           <View style={styles.founderHead}>
             <View style={styles.avatar}>
               <Text style={styles.avatarText}>[Photo]</Text>
@@ -49,7 +49,7 @@ export default function APropos() {
         </View>
 
         {/* Carte témoignages (carrousel) */}
-        <View style={[styles.card, styles.testimonialCard]}>
+        <View style={[styles.card, styles.testimonialCard, isMobile && stackItem]}>
           <View style={styles.testimonialHead}>
             <Text style={styles.eyebrow}>TÉMOIGNAGES</Text>
             {temoignage.exemple && <Text style={styles.exempleBadge}>EXEMPLE</Text>}

@@ -1,5 +1,5 @@
 import { Image, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
-import { colors, layout } from '../constants/theme';
+import { colors, layout, stackItem } from '../constants/theme';
 import { useScroll } from '../context/ScrollContext';
 import Button from './Button';
 import Container from './Container';
@@ -19,7 +19,7 @@ export default function Hero() {
     <View style={styles.section}>
       <Container style={[styles.grid, { flexDirection: isMobile ? 'column' : 'row' }]}>
         {/* Colonne texte */}
-        <View style={styles.textCol}>
+        <View style={[styles.textCol, isMobile && stackItem]}>
           <Text style={styles.badge}>Étude · Installation · Évolution professionnelle</Text>
 
           <Text style={[styles.title, isMobile && styles.titleMobile]}>
@@ -51,7 +51,7 @@ export default function Hero() {
         </View>
 
         {/* Colonne image */}
-        <View style={[styles.imageCol, { height: isMobile ? 300 : 460 }]}>
+        <View style={[styles.imageCol, { height: isMobile ? 300 : 460 }, isMobile && stackItem]}>
           <View style={styles.imageWrap}>
             <Image
               source={require('../../assets/images/proformafrik/hero.webp')}

@@ -1,6 +1,6 @@
 import { Linking, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
 import { whatsappLink } from '../constants/contact';
-import { colors, layout } from '../constants/theme';
+import { colors, layout, stackItem } from '../constants/theme';
 import Button from './Button';
 import Container from './Container';
 import SectionTitle from './SectionTitle';
@@ -28,7 +28,7 @@ export default function AccompagnementFrance() {
     <View style={styles.section}>
       <Container style={[styles.grid, { flexDirection: isMobile ? 'column' : 'row' }]}>
         {/* Colonne texte */}
-        <View style={styles.textCol}>
+        <View style={[styles.textCol, isMobile && stackItem]}>
           <SectionTitle
             eyebrow="Études & installation en France"
             title="On vous accompagne jusqu'à votre installation"
@@ -43,7 +43,7 @@ export default function AccompagnementFrance() {
         </View>
 
         {/* Colonne étapes */}
-        <View style={styles.list}>
+        <View style={[styles.list, isMobile && stackItem]}>
           {ETAPES.map((etape, index) => (
             <View key={etape} style={styles.step}>
               <View style={styles.number}>

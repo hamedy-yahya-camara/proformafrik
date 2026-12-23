@@ -1,6 +1,6 @@
 import { Ionicons } from '@expo/vector-icons';
 import { Platform, Pressable, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
-import { colors, layout } from '../constants/theme';
+import { colors, layout, stackItem } from '../constants/theme';
 import { useScroll } from '../context/ScrollContext';
 import Container from './Container';
 import SectionTitle from './SectionTitle';
@@ -49,6 +49,7 @@ export default function Parcours() {
               onPress={() => scrollTo(card.target)}
               style={(state: any) => [
                 styles.card,
+                isMobile && stackItem,
                 card.filled ? styles.cardFilled : styles.cardOutline,
                 state.hovered && styles.cardHover,
                 state.hovered && !card.filled && { borderColor: colors.primary },

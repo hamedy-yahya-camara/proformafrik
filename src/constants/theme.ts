@@ -9,6 +9,10 @@ export const colors = {
   muted: '#4A6177',    // texte secondaire
 };
 
+// Sur mobile, les blocs empilés gardent leur hauteur naturelle
+// (sinon « flex: 1 » les écrase les uns sur les autres)
+export const stackItem = { flexGrow: 0, flexShrink: 0, flexBasis: 'auto' } as const;
+
 export const layout = {
   maxWidth: 1200,
   mobileBreakpoint: 768,

@@ -1,6 +1,6 @@
 import { Ionicons } from '@expo/vector-icons';
 import { StyleSheet, Text, useWindowDimensions, View } from 'react-native';
-import { colors, layout } from '../constants/theme';
+import { colors, layout, stackItem } from '../constants/theme';
 import Container from './Container';
 
 const ATOUTS = [
@@ -29,7 +29,7 @@ export default function Atouts() {
     <View style={styles.section}>
       <Container style={[styles.row, { flexDirection: isMobile ? 'column' : 'row' }]}>
         {ATOUTS.map((a) => (
-          <View key={a.title} style={styles.card}>
+          <View key={a.title} style={[styles.card, isMobile && stackItem]}>
             <View style={styles.icon}>
               <Ionicons name={a.icon} size={22} color={colors.primary} />
             </View>

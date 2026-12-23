@@ -64,7 +64,7 @@ export default function FormationDetail() {
         </Container>
       </View>
 
-      <Container style={[styles.body, { flexDirection: isMobile ? 'column' : 'row' }]}>
+      <Container style={[styles.body, { flexDirection: isMobile ? 'column-reverse' : 'row' }]}>
         {/* Colonne principale : programme */}
         <View style={styles.main}>
           <Text style={styles.h2}>Programme</Text>

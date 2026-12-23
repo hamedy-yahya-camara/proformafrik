@@ -1,6 +1,6 @@
 import { Linking, Pressable, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
 import { contact, whatsappLink } from '../constants/contact';
-import { colors, layout } from '../constants/theme';
+import { colors, layout, stackItem } from '../constants/theme';
 import { SectionId, useScroll } from '../context/ScrollContext';
 import Button from './Button';
 import Container from './Container';
@@ -50,7 +50,7 @@ export default function Footer() {
 
         {/* 3 colonnes */}
         <View style={[styles.columns, { flexDirection: isMobile ? 'column' : 'row' }]}>
-          <View style={styles.col}>
+          <View style={[styles.col, isMobile && stackItem]}>
             <Text style={styles.logo}>
               Proform<Text style={{ color: colors.skyMid }}>Afrik</Text>
             </Text>
@@ -61,14 +61,14 @@ export default function Footer() {
             <Text style={styles.text}>Basée en France, présente en Afrique, Europe et Canada.</Text>
           </View>
 
-          <View style={styles.col}>
+          <View style={[styles.col, isMobile && stackItem]}>
             <Text style={styles.colTitle}>Navigation</Text>
             {NAV.map((item) => (
               <FooterLink key={item.id} label={item.label} onPress={() => scrollTo(item.id)} />
             ))}
           </View>
 
-          <View style={styles.col}>
+          <View style={[styles.col, isMobile && stackItem]}>
             <Text style={styles.colTitle}>Contact</Text>
             <Text style={styles.text}>{contact.address}</Text>
             <FooterLink label={`${contact.phone} (WhatsApp)`} onPress={ouvrirWhatsApp} />
