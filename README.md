@@ -1,56 +1,45 @@
-# Welcome to your Expo app 👋
+# ProformAfrik – site web
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+Site vitrine de **ProformAfrik**, plateforme de formations professionnelles certifiantes 100 % en ligne et d'accompagnement pour étudier en France, dédiée aux talents africains et de la diaspora.
 
-## Get started
+🔗 **Site en ligne :** https://hamedy-yahya-camara.github.io/proformafrik/
 
-1. Install dependencies
+## Fonctionnalités
 
-   ```bash
-   npm install
-   ```
+- Page d'accueil complète : accroche, parcours, formations, accompagnement Campus France, témoignages, FAQ, contact
+- Catalogue des formations avec filtres par catégorie
+- Contact WhatsApp avec messages pré-remplis selon la formation
+- Navigation fluide entre les sections et les pages
+- Page 404 personnalisée
+- Design responsive (ordinateur, tablette, mobile)
 
-2. Start the app
+## Stack technique
 
-   ```bash
-   npx expo start
-   ```
+- **React Native** + **Expo** (SDK 58) avec **React Native Web**
+- **Expo Router** (routage par fichiers)
+- **TypeScript**
+- **GitHub Actions** : vérification TypeScript, build et déploiement automatique sur **GitHub Pages** à chaque push sur `main`
 
-In the output, you'll find options to open the app in a
+## Structure
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **src/app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
-
-```bash
-npm run reset-project
+```
+src/
+  app/          pages (accueil, catalogue, 404)
+  components/   sections et composants réutilisables
+  constants/    couleurs, coordonnées de contact
+  context/      navigation entre les sections
+  data/         contenu : formations, FAQ, témoignages
 ```
 
-This command will move the starter code to the **example** directory and create a blank **src/app** directory where you can start developing.
+## Lancer le projet en local
 
-### Other setup steps
+```bash
+npm install
+npm run web
+```
 
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
+Le site s'ouvre sur http://localhost:8081/proformafrik
 
-## Learn more
+## Auteur
 
-To learn more about developing your project with Expo, look at the following resources:
-
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
-
-## Join the community
-
-Join our community of developers creating universal apps.
-
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+Conçu et développé par **Hamedy Camara** – [GitHub](https://github.com/hamedy-yahya-camara) · [LinkedIn](https://www.linkedin.com/in/hamedy-yahya-camara/)
