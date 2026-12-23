@@ -1,5 +1,6 @@
 import { Ionicons } from '@expo/vector-icons';
-import { Linking, StyleProp, StyleSheet, Text, View, ViewStyle } from 'react-native';
+import { useRouter } from 'expo-router';
+import { Linking, Pressable, StyleProp, StyleSheet, Text, View, ViewStyle } from 'react-native';
 import { whatsappLink } from '../constants/contact';
 import { colors } from '../constants/theme';
 import { Formation, NOM_CATEGORIE } from '../data/formations';
@@ -9,6 +10,8 @@ type Props = { formation: Formation; style?: StyleProp<ViewStyle> };
 
 export default function FormationCard({ formation, style }: Props) {
   const { visuel } = formation;
+  const router = useRouter();
+  const voirProgramme = () => router.push(`/formation/${formation.id}` as any);
 
   const sInscrire = () =>
     Linking.openURL(
@@ -69,6 +72,13 @@ export default function FormationCard({ formation, style }: Props) {
 
       <View style={styles.bottom}>
         <Button label="S'inscrire" onPress={sInscrire} />
+        <Pressable onPress={voirProgramme} style={styles.lien}>
+          {(state: any) => (
+            <Text style={[styles.lienText, state.hovered && { textDecorationLine: 'underline' }]}>
+              Voir le programme →
+            </Text>
+          )}
+        </Pressable>
       </View>
     </View>
   );
@@ -134,5 +144,14 @@ const styles = StyleSheet.create({
   },
   info: { flexDirection: 'row', alignItems: 'center', gap: 6 },
   infoText: { fontSize: 14, color: colors.muted },
-  bottom: { marginTop: 'auto', paddingTop: 6, alignSelf: 'flex-start' },
+  bottom: {
+    marginTop: 'auto',
+    paddingTop: 6,
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    alignItems: 'center',
+    gap: 16,
+  },
+  lien: { paddingVertical: 8 },
+  lienText: { color: colors.primary, fontWeight: '700', fontSize: 15 },
 });
